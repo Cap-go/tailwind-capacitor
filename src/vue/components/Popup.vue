@@ -36,7 +36,7 @@
         type: Boolean,
         default: undefined,
       },
-      size: { type: String, default: 'w-screen h-screen md:w-160 md:h-160' },
+      size: { type: String, default: 'w-screen h-dvh md:w-160 md:h-160' },
       opened: Boolean,
       backdrop: { type: Boolean, default: true },
     },

@@ -10,13 +10,13 @@ export const PopoverClasses = (props, colors, classes) => {
         positionClass('fixed', classes),
         size
       ),
-      ios: 'duration-300',
-      material: 'duration-400 ease-material-in',
+      ios: 'duration-200 ease-material-in',
+      material: 'duration-300 ease-material-in',
       opened: '',
       closed: {
         common: 'opacity-0 pointer-events-none',
-        ios: '',
-        material: 'scale-x-90 scale-y-75',
+        ios: 'scale-95 motion-reduce:scale-100',
+        material: 'scale-x-90 scale-y-75 motion-reduce:scale-100',
       },
     },
     inner: {
@@ -47,7 +47,7 @@ export const PopoverClasses = (props, colors, classes) => {
     },
     backdrop: {
       common:
-        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 duration-300',
+        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 transition-opacity ease-material-in duration-300',
       opened: '',
       closed: 'opacity-0 pointer-events-none',
     },

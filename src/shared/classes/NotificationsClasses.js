@@ -7,9 +7,9 @@ export const NotificationsClasses = (props, colors, classes) => {
     base: {
       common: cls(
         positionClass('absolute', classes),
-        'z-50 transform transition-transform-opacity box-border duration-500',
+        'z-50 transform transition-transform-opacity ease-material-in box-border duration-400',
         !opened &&
-          '-translate-y-full opacity-0 pointer-events-none transition duration-500',
+          '-translate-y-full motion-reduce:translate-y-0 opacity-0 pointer-events-none',
         'md:w-[568px] md:end-auto md:start-1/2 md:-ms-[256px]'
       ),
       ios: cls(

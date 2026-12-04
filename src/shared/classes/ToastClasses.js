@@ -7,8 +7,8 @@ export const ToastClasses = (props, colors, classes) => {
     base: {
       common: cls(
         positionClass('fixed', classes),
-        'z-50 transform transition-transform-opacity w-full sm:w-auto start-0 bottom-0 sm:max-w-lg',
-        !opened && 'translate-y-full opacity-0 pointer-events-none'
+        'z-50 transform transition-transform-opacity ease-material-in w-full sm:w-auto start-0 bottom-0 sm:max-w-lg',
+        !opened && 'translate-y-full motion-reduce:translate-y-0 opacity-0 pointer-events-none'
       ),
       ios: cls(
         `sm:rounded-lg duration-300`,

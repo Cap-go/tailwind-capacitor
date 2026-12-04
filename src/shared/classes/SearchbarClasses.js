@@ -9,7 +9,7 @@ export const SearchbarClasses = (props, colors, { isEnabled, darkClasses }) => {
     },
     inner: {
       common: 'w-full shrink-1 relative',
-      ios: 'transition-all duration-300',
+      ios: 'transition-[width,margin] duration-300 ease-material-in',
     },
     searchIconWrap: {
       common: 'absolute inset-y-0 flex items-center z-40',
@@ -49,20 +49,20 @@ export const SearchbarClasses = (props, colors, { isEnabled, darkClasses }) => {
       material: cls(
         'w-5 h-5 z-30',
         isEnabled
-          ? 'opacity-0 transform rotate-90 scale-50 transition-transform-opacity  duration-400 '
-          : 'block transform transition-transform-opacity scale-100 rotate-0 duration-400'
+          ? 'opacity-0 transform rotate-90 scale-50 transition-transform-opacity duration-300 '
+          : 'block transform transition-transform-opacity scale-100 rotate-0 duration-300'
       ),
     },
     cancelButton: {
       ios: cls(
-        'ps-2 flex items-center h-8 cursor-pointer bg-transparent text-primary shrink-0 z-40 transition-all duration-300 active:opacity-30',
+        'ps-2 flex items-center h-8 cursor-pointer bg-transparent text-primary shrink-0 z-40 transition-[opacity,margin] duration-300 ease-material-in active:opacity-30 active:duration-0',
         isEnabled ? '' : 'opacity-0'
       ),
       material: cls(
         'absolute left-4 cursor-pointer',
         isEnabled
-          ? 'z-40 transform scale-100 rotate-0 transition-transform-opacity  duration-400'
-          : 'opacity-0 transform -rotate-90 scale-50 transition-transform-opacity duration-400'
+          ? 'z-40 transform scale-100 rotate-0 transition-transform-opacity duration-300'
+          : 'opacity-0 transform -rotate-90 scale-50 transition-transform-opacity duration-300'
       ),
     },
   };

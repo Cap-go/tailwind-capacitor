@@ -36,7 +36,7 @@
         type: Boolean,
         default: undefined,
       },
-      size: { type: String, default: 'w-72 h-screen' },
+      size: { type: String, default: 'w-72 h-dvh' },
       side: { type: String, default: 'left' },
       opened: Boolean,
       floating: { type: Boolean, default: false },
