@@ -5,7 +5,7 @@ export const ActionsClasses = (props, classes) => {
   return {
     base: {
       common: cls(
-        'transition-transform z-40 left-1/2 bottom-0 transform -translate-x-1/2 max-w-md w-full overflow-hidden',
+        'transition-transform ease-material-in motion-reduce:transition-none z-40 left-1/2 bottom-0 transform -translate-x-1/2 max-w-md w-full overflow-hidden',
         positionClass('fixed', classes)
       ),
       ios: 'pt-2 px-2 pb-2-safe duration-300',
@@ -16,7 +16,7 @@ export const ActionsClasses = (props, classes) => {
     },
     backdrop: {
       common:
-        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 duration-300',
+        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 transition-opacity ease-material-in duration-300',
       opened: '',
       closed: 'opacity-0 pointer-events-none',
     },

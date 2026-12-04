@@ -6,7 +6,7 @@ export const PopupClasses = (props, colors, classes) => {
   return {
     base: {
       common: cls(
-        'left-1/2 top-1/2 transition-transform transform -translate-x-1/2 z-40 max-w-full max-h-full overflow-hidden md:no-safe-areas',
+        'left-1/2 top-1/2 transition-transform ease-material-in motion-reduce:transition-none transform -translate-x-1/2 z-40 max-w-full max-h-full overflow-hidden md:no-safe-areas',
         colors.bg,
         positionClass('fixed', classes),
         size
@@ -15,13 +15,13 @@ export const PopupClasses = (props, colors, classes) => {
       material: ' md:rounded-[1.75rem]',
       opened: {
         common: '-translate-y-1/2',
-        material: cls('ease-material-in-popup duration-[600ms]'),
+        material: cls('ease-material-in-popup duration-400'),
       },
       closed: { common: 'translate-y-full', material: 'duration-400' },
     },
     backdrop: {
       common:
-        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 duration-400',
+        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 transition-opacity ease-material-in duration-400',
       opened: '',
       closed: 'opacity-0 pointer-events-none',
     },

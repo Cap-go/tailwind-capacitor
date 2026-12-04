@@ -105,6 +105,14 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
+/* Used by the overlay components; transitions only compositor-friendly properties.
+   Tailwind 4 scale/translate/rotate utilities set the individual properties. */
+@utility transition-transform-opacity {
+  transition-property: transform, translate, scale, rotate, opacity;
+  transition-timing-function: var(--tw-ease, var(--ease-material-in));
+  transition-duration: var(--tw-duration, 150ms);
+}
+
 @utility touch-ripple {
   position: relative;
   overflow: hidden;
@@ -113,19 +121,35 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 0;
-    height: 0;
+    /* Fixed circle scaled with transform: animating width/height forces layout every frame. */
+    width: max(250%, 12.5rem);
+    aspect-ratio: 1;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.3);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+    /* Release: fade out, then reset the scale once invisible. */
     transition:
-      width 0.3s,
-      height 0.3s;
+      opacity 300ms var(--ease-material-in),
+      transform 0s linear 300ms;
     pointer-events: none;
   }
   &:active::before {
-    width: 200px;
-    height: 200px;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    /* Press: grow immediately so feedback starts on touch, not on release. */
+    transition:
+      opacity 0s,
+      transform 400ms var(--ease-material-in);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transform: translate(-50%, -50%) scale(1);
+      transition: opacity 150ms linear;
+    }
+    &:active::before {
+      transition: opacity 0s;
+    }
   }
 }
 @utility touch-ripple-dark {

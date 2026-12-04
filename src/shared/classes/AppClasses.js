@@ -6,7 +6,7 @@ export const AppClasses = (props, currentTheme, classes) => {
   return cls(
     currentTheme === 'ios' && `c-ios`,
     currentTheme === 'material' && 'c-material',
-    'c-app w-full h-full min-h-screen',
+    'c-app w-full h-full min-h-dvh',
     safeAreas && 'safe-areas',
     positionClass('relative', classes),
     classes

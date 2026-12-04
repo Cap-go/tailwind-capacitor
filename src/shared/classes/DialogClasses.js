@@ -12,7 +12,7 @@ export const DialogClasses = (props, colors, classes, { hasButtons }) => {
   return {
     base: {
       common: cls(
-        'left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 max-h-full overflow-hidden duration-400',
+        'left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 max-h-full overflow-hidden transition-transform-opacity ease-material-in duration-300',
         positionClass('fixed', classes)
       ),
       ios: cls(
@@ -27,7 +27,7 @@ export const DialogClasses = (props, colors, classes, { hasButtons }) => {
         colors.bgMaterial
       ),
       opened: '',
-      closed: 'scale-[0.85] opacity-0 pointer-events-none',
+      closed: 'scale-[0.85] motion-reduce:scale-100 opacity-0 pointer-events-none',
     },
     contentWrap: {
       common: 'flex flex-col items-center justify-center',
@@ -51,7 +51,7 @@ export const DialogClasses = (props, colors, classes, { hasButtons }) => {
     },
     backdrop: {
       common:
-        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 duration-400',
+        'fixed z-40 w-full h-full left-0 top-0 bg-black/50 transition-opacity ease-material-in duration-300',
       opened: '',
       closed: 'opacity-0 pointer-events-none',
     },

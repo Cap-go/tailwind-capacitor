@@ -165,8 +165,8 @@
       const classes = computed(() =>
         cls(
           c.value.base[state.value],
-          theme.value === 'material' &&
-            originClasses[positions.value.popoverPosition],
+          // Both themes scale in from the trigger, matching the React port.
+          originClasses[positions.value.popoverPosition],
           ctx.attrs.class
         )
       );
