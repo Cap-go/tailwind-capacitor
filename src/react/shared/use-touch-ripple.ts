@@ -35,7 +35,11 @@ export const useTouchRipple = (elRef, needsTouchRipple, eventsElRef) => {
   };
 
   const attachEvents = () => {
-    if (!context.touchRipple) return;
+    if (!context.touchRipple) {
+      // Disabled mid-press: the previous cleanup already dropped pointerup.
+      removeRipple();
+      return;
+    }
 
     const el = eventsElRef.current;
     el.addEventListener('pointerdown', onPointerDown);
@@ -56,6 +60,7 @@ export const useTouchRipple = (elRef, needsTouchRipple, eventsElRef) => {
     el.removeEventListener('contextmenu', onPointerUp);
   };
   const onMounted = () => {
+    if (!needsTouchRipple) removeRipple();
     if (!eventsElRef || !eventsElRef.current || !needsTouchRipple) return;
     attachEvents();
   };

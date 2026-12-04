@@ -199,6 +199,10 @@
         </div>
         <Range :value="40" :min="0" :max="100" :ios="isIos" :material="!isIos" />
         <Button id="capture-ripple" large :ios="isIos" :material="!isIos">Press me</Button>
+        <div class="flex items-center gap-4">
+          <Stepper id="capture-stepper-outline" outline :value="count" :ios="isIos" :material="!isIos" @minus="count--" @plus="count++" />
+          <Button id="capture-button-outline" outline :ios="isIos" :material="!isIos">Outline</Button>
+        </div>
       </div>
 
       <div

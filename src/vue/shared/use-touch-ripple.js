@@ -26,6 +26,8 @@ export const useTouchRipple = (
   const needsTouchRipple = () => {
     return (
       theme() === 'material' &&
+      // Watched below: turning the provider flag off must detach the listeners.
+      context.value.touchRipple &&
       props.touchRipple &&
       (addCondition ? addCondition() : true)
     );
@@ -73,6 +75,8 @@ export const useTouchRipple = (
   };
   const detachEvents = () => {
     eventsAttached = false;
+    // Disabled mid-press: no pointerup will reach us any more.
+    removeRipple();
     const el = getEl(eventsElRef);
     el.removeEventListener('pointerdown', onPointerDown);
     el.removeEventListener('pointermove', onPointerMove);

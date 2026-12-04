@@ -104,6 +104,8 @@ console.log(`test-class-motion: ok (${checked} class strings)`);
   for (const [name, value] of [['Button', button], ['Stepper button', stepper]]) {
     assert.match(value, /focus-visible:outline-current/, `${name} focus ring must contrast with its fill`);
     assert.doesNotMatch(value, /focus-visible:outline-primary/, `${name} focus ring must not match a primary fill`);
+    // Inset past the 2px iOS outline border, so it never sits on top of it.
+    assert.match(value, /focus-visible:-outline-offset-4/, `${name} focus ring must clear the outline border`);
   }
   console.log('test-class-motion: focus rings ok');
 }
