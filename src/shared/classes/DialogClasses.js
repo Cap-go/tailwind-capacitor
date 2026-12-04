@@ -12,7 +12,7 @@ export const DialogClasses = (props, colors, classes, { hasButtons }) => {
   return {
     base: {
       common: cls(
-        'left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 max-h-full overflow-hidden transition-transform-opacity ease-material-in duration-300',
+        'left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 max-h-full overflow-hidden overscroll-contain transition-transform-opacity ease-material-in duration-300',
         positionClass('fixed', classes)
       ),
       ios: cls(

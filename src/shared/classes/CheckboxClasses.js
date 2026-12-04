@@ -5,12 +5,13 @@ export const CheckboxClasses = (props, colors, classes, darkClasses) => {
   return {
     base: cls(
       `cursor-pointer inline-flex align-middle`,
+      'has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary',
       positionClass('relative', classes),
       darkClasses('dark:touch-ripple-white')
     ),
     iconWrap: {
       common: cls(
-        `flex items-center justify-center text-white`,
+        `flex items-center justify-center text-white transition-colors duration-150 ease-material-in`,
         darkClasses('dark:text-black')
       ),
       ios: 'w-5.5 h-5.5 rounded-full border',
@@ -25,7 +26,8 @@ export const CheckboxClasses = (props, colors, classes, darkClasses) => {
       },
     },
     icon: {
-      notChecked: 'opacity-0',
+      common: 'transition-transform-opacity duration-150 ease-material-in',
+      notChecked: 'opacity-0 scale-50 motion-reduce:scale-100',
       checked: 'opacity-100',
     },
     indeterminateIcon: {
@@ -33,6 +35,7 @@ export const CheckboxClasses = (props, colors, classes, darkClasses) => {
       ios: 'h-0.5 rounded-full',
       material: 'h-0.5',
     },
-    input: 'hidden',
+    // Visually hidden, but still reachable by keyboard and screen readers.
+    input: 'sr-only',
   };
 };

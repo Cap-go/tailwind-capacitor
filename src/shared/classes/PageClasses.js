@@ -5,7 +5,7 @@ export const PageClasses = (props, colors, classes) => {
   return {
     base: {
       common: cls(
-        'h-full w-full left-0 top-0 overflow-auto',
+        'h-full w-full left-0 top-0 overflow-auto overscroll-y-contain',
         positionClass('absolute', classes)
       ),
       ios: colors.bgIos,

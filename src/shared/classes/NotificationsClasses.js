@@ -13,12 +13,12 @@ export const NotificationsClasses = (props, colors, classes) => {
         'md:w-[568px] md:end-auto md:start-1/2 md:-ms-[256px]'
       ),
       ios: cls(
-        'rounded-xl px-2.5 py-2.5 start-2 end-2 top-2 shadow-lg',
+        'rounded-xl px-2.5 py-2.5 start-2 end-2 top-2-safe shadow-lg',
         colors.bgIos,
         translucent && 'translucent'
       ),
       material: cls(
-        'rounded-2xl py-5 px-4 start-4 end-4 top-4',
+        'rounded-2xl py-5 px-4 start-4 end-4 top-4-safe',
         colors.bgMaterial
       ),
     },

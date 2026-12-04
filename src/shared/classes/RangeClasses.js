@@ -22,7 +22,7 @@ export const RangeClasses = (props, colors, darkClasses) => {
     },
     input: {
       common:
-        'appearance-none w-full bg-transparent cursor-pointer block focus:outline-none relative',
+        'appearance-none w-full bg-transparent cursor-pointer block focus:outline-none relative focus-visible:range-thumb:outline-solid focus-visible:range-thumb:outline-2 focus-visible:range-thumb:outline-offset-2 focus-visible:range-thumb:outline-primary',
       ios: 'h-7',
       material: 'h-5',
     },
@@ -31,7 +31,7 @@ export const RangeClasses = (props, colors, darkClasses) => {
       common:
         'range-thumb:relative range-thumb:appearance-none range-thumb:rounded-full range-thumb:border-none',
       ios: `range-thumb:w-7 range-thumb:h-7 range-thumb:-mt-3.5 ${colors.thumbBgIos} range-thumb:shadow-ios-toggle`,
-      material: `range-thumb:w-3 range-thumb:h-3 ${colors.thumbBgMaterial} range-thumb:-mt-1.5 range-thumb:transform range-thumb:duration-200 active:range-thumb:scale-150`,
+      material: `range-thumb:w-3 range-thumb:h-3 ${colors.thumbBgMaterial} range-thumb:-mt-1.5 range-thumb:transition-transform range-thumb:duration-150 range-thumb:ease-material-in active:range-thumb:scale-150`,
     },
     inputTrack: {
       common: 'range-track:appearance-none range-track:h-px',

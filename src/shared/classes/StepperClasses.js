@@ -26,7 +26,7 @@ export const StepperClasses = (props, colors) => {
     },
     button: {
       common:
-        'relative flex items-center justify-center w-10 cursor-pointer overflow-hidden z-10 select-none',
+        'relative flex items-center justify-center w-10 cursor-pointer overflow-hidden z-10 select-none transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
     },
     buttonLeftShape: {
       square: {
@@ -87,7 +87,7 @@ export const StepperClasses = (props, colors) => {
       common: 'focus:outline-none text-center appearance-none bg-transparent',
     },
     value: {
-      common: `w-11 flex items-center justify-center font-medium`,
+      common: `w-11 flex items-center justify-center font-medium tabular-nums`,
       ios: `text-base ${colors.textIos}`,
       material: `text-sm ${colors.textMaterial}`,
       fill: {

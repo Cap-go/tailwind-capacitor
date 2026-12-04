@@ -6,7 +6,7 @@ export const PanelClasses = (props, colors, classes) => {
   return {
     base: {
       common: cls(
-        'transition-transform transform ease-material-in duration-400 motion-reduce:transition-none z-40 max-w-full overflow-hidden',
+        'transition-transform transform ease-material-in duration-400 motion-reduce:transition-none z-40 max-w-full overflow-hidden overscroll-contain',
         floating ? 'top-2-safe bottom-2-safe !h-auto' : 'top-0 max-h-full',
         colors.bg,
         positionClass('fixed', classes),

@@ -27,7 +27,11 @@ export const ListInputClasses = (
       floating: '',
     },
     label: {
-      common: cls(`duration-200 text-xs`, getLabelColor(), outline && 'flex'),
+      common: cls(
+        `transition-[color,transform,translate,scale] duration-200 ease-material-in text-xs`,
+        getLabelColor(),
+        outline && 'flex'
+      ),
       ios: cls(outline && '-mt-4'),
       material: cls(outline && '-mt-4'),
       stacked: '',
@@ -63,7 +67,7 @@ export const ListInputClasses = (
       material: '',
     },
     titleWrap: {
-      material: `duration-200 ${getLabelColor()}`,
+      material: `transition-colors duration-200 ${getLabelColor()}`,
     },
     input: {
       common: `block text-base appearance-none w-full focus:outline-none bg-transparent ${
@@ -104,7 +108,7 @@ export const ListInputClasses = (
       'absolute end-0 top-1/2 transform -translate-y-1/2 pointer-events-none opacity-50',
     border: {
       common:
-        'pointer-events-none absolute start-0 bottom-0 duration-200 w-full',
+        'pointer-events-none absolute start-0 bottom-0 transition-[border-color,transform,scale] duration-200 ease-material-in w-full',
       ios:
         outline &&
         cls(

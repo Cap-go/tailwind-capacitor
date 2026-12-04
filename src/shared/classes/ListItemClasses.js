@@ -51,7 +51,7 @@ export const ListItemClasses = (
         menuListItem && 'rounded-full min-h-[3.5rem] ml-4-safe mr-4-safe ps-4'
       ),
       link: cls(
-        'duration-300 active:duration-0 cursor-pointer select-none',
+        'transition-colors duration-300 active:duration-0 cursor-pointer select-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
         dividers && theme === 'ios' && 'active:hairline-transparent',
         needsTouchRipple &&
           cls(`relative overflow-hidden z-10`, colors.touchRipple),

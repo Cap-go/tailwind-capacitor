@@ -5,7 +5,7 @@ export const SheetClasses = (props, colors, classes) => {
   return {
     base: {
       common: cls(
-        'left-0 w-full top-full transition-transform ease-material-in duration-400 motion-reduce:transition-none z-40 overflow-hidden',
+        'left-0 w-full top-full transition-transform ease-material-in duration-400 motion-reduce:transition-none z-40 overflow-hidden overscroll-contain',
         positionClass('fixed', classes)
       ),
       ios: cls('rounded-t-4xl', colors.bgIos),
