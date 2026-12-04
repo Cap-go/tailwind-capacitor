@@ -176,6 +176,32 @@
       </div>
 
       <div
+        v-else-if="scene === 'controls'"
+        id="capture-controls"
+        class="w-full max-w-md space-y-5"
+      >
+        <div class="flex items-center gap-4">
+          <Toggle :checked="toggleA" :ios="isIos" :material="!isIos" @change="toggleA = !toggleA" />
+          <Toggle :checked="!toggleA" :ios="isIos" :material="!isIos" @change="toggleA = !toggleA" />
+          <Checkbox :checked="toggleA" :ios="isIos" :material="!isIos" @change="toggleA = !toggleA" />
+          <Radio :checked="toggleA" :ios="isIos" :material="!isIos" @change="toggleA = !toggleA" />
+          <Preloader :ios="isIos" :material="!isIos" />
+          <Badge :ios="isIos" :material="!isIos">{{ count }}</Badge>
+        </div>
+        <Segmented strong :ios="isIos" :material="!isIos">
+          <SegmentedButton strong :active="seg === 0" :ios="isIos" :material="!isIos" @click="seg = 0">One</SegmentedButton>
+          <SegmentedButton strong :active="seg === 1" :ios="isIos" :material="!isIos" @click="seg = 1">Two</SegmentedButton>
+          <SegmentedButton strong :active="seg === 2" :ios="isIos" :material="!isIos" @click="seg = 2">Three</SegmentedButton>
+        </Segmented>
+        <div class="flex items-center gap-4">
+          <Stepper :value="count" :ios="isIos" :material="!isIos" @minus="count--" @plus="count++" />
+          <Chip delete-button :ios="isIos" :material="!isIos">Chip</Chip>
+        </div>
+        <Range :value="40" :min="0" :max="100" :ios="isIos" :material="!isIos" />
+        <Button id="capture-ripple" large :ios="isIos" :material="!isIos">Press me</Button>
+      </div>
+
+      <div
         v-else-if="scene === 'navbar-scroll'"
         id="capture-navbar"
         class="demo-page no-safe-areas-top w-full min-h-[240vh]"
@@ -194,7 +220,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import {
   Sheet,
   Actions,
@@ -208,6 +234,15 @@ import {
   Progressbar,
   Range,
   Navbar,
+  Toggle,
+  Checkbox,
+  Radio,
+  Preloader,
+  Badge,
+  Segmented,
+  SegmentedButton,
+  Stepper,
+  Chip,
 } from '@/capacitor/index.js'
 
 const props = defineProps({
@@ -226,6 +261,10 @@ const OVERLAY_SCENES = new Set([
 ])
 
 const isOverlayScene = computed(() => OVERLAY_SCENES.has(props.scene))
+const isIos = computed(() => props.platformTheme === 'ios')
+const toggleA = ref(false)
+const seg = ref(0)
+const count = ref(8)
 
 const tonalCustom = {
   tonalBgIos: 'bg-lime-500',

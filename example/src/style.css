@@ -70,7 +70,7 @@ body {
 #app .c-app > div:not(.fixed),
 #app .min-h-full:not(.fixed),
 #app .min-h-screen:not(.fixed),
-#app .h-full:not(.fixed) {
+#app .h-full:not(.fixed):not(#capture-controls *) {
   display: block;
   position: relative !important;
   height: auto !important;
