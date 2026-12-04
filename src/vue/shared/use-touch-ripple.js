@@ -35,10 +35,22 @@ export const useTouchRipple = (
     ripple.value = null;
   };
 
+  // Small finger jitter must not cancel the press feedback.
+  const MOVE_THRESHOLD = 10;
+  let startX = 0;
+  let startY = 0;
   const onPointerDown = (e) => {
-    ripple.value = new TouchRipple(getEl(elRef), e.pageX, e.pageY);
+    startX = e.clientX;
+    startY = e.clientY;
+    // getBoundingClientRect() is viewport-relative, so use client coordinates.
+    ripple.value = new TouchRipple(getEl(elRef), e.clientX, e.clientY);
   };
-  const onPointerMove = () => {
+  const onPointerMove = (e) => {
+    if (
+      Math.abs(e.clientX - startX) < MOVE_THRESHOLD &&
+      Math.abs(e.clientY - startY) < MOVE_THRESHOLD
+    )
+      return;
     removeRipple();
   };
   const onPointerUp = () => {

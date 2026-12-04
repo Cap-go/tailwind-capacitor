@@ -40,15 +40,8 @@ Example:
 
 ## Browser Compatibility
 
-Currently, this plugin only supports WebKit-based browsers (Safari, Chrome, Edge, etc.) as it uses the ::-webkit-slider-thumb and ::-webkit-slider-runnable-track pseudo-elements. For full cross-browser support, additional pseudo-elements would need to be added to the plugin.
+Both variants target the WebKit/Blink pseudo-elements (`::-webkit-slider-thumb`, `::-webkit-slider-runnable-track`) and the Firefox ones (`::-moz-range-thumb`, `::-moz-range-track`).
 
-Implementation Details
-The range customization is implemented as a Tailwind CSS plugin. The plugin adds two new variants using the addVariant function:
+## Implementation Details
 
-range-thumb: Targets the ::-webkit-slider-thumb pseudo-element.
-
-range-track: Targets the ::-webkit-slider-runnable-track pseudo-element.
-
-These variants modify the selectors to apply the specified classes to the respective parts of the range input.
-
-For more information on how to use or modify this plugin, refer to the plugin-range.js file in the project's configuration directory.
+The variants are declared with `@custom-variant` in `registry/capacitor/styles/variants.css`, so they are available to any file that imports `tailwind-capacitor.css`. The Range component uses them for its thumb (an iOS-style white knob, or a Material dot that grows while pressed).
