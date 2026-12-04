@@ -17,6 +17,8 @@ export const useTouchRipple = (elRef, needsTouchRipple, eventsElRef) => {
   const start = useRef({ x: 0, y: 0 });
   const onPointerDown = (e) => {
     start.current = { x: e.clientX, y: e.clientY };
+    // A second pointer on the same control must not orphan the first wave.
+    removeRipple();
     // getBoundingClientRect() is viewport-relative, so use client coordinates.
     ripple.current = new TouchRipple(elRef.current, e.clientX, e.clientY);
   };
@@ -39,6 +41,8 @@ export const useTouchRipple = (elRef, needsTouchRipple, eventsElRef) => {
     el.addEventListener('pointerdown', onPointerDown);
     el.addEventListener('pointermove', onPointerMove);
     el.addEventListener('pointerup', onPointerUp);
+    // Leaving the control (mouse) never delivers pointerup here.
+    el.addEventListener('pointerleave', onPointerUp);
     el.addEventListener('pointercancel', onPointerUp);
     el.addEventListener('contextmenu', onPointerUp);
   };
@@ -47,6 +51,7 @@ export const useTouchRipple = (elRef, needsTouchRipple, eventsElRef) => {
     el.removeEventListener('pointerdown', onPointerDown);
     el.removeEventListener('pointermove', onPointerMove);
     el.removeEventListener('pointerup', onPointerUp);
+    el.removeEventListener('pointerleave', onPointerUp);
     el.removeEventListener('pointercancel', onPointerUp);
     el.removeEventListener('contextmenu', onPointerUp);
   };

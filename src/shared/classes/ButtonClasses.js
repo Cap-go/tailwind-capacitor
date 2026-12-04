@@ -7,7 +7,7 @@ export const ButtonClasses = (props, colors, classes, darkClasses) => {
   return {
     base: {
       common: cls(
-        'flex text-center justify-center items-center appearance-none py-1 transition-colors focus:outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary cursor-pointer select-none overflow-hidden z-10',
+        'flex text-center justify-center items-center appearance-none py-1 transition-colors focus:outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current cursor-pointer select-none overflow-hidden z-10',
         inline ? 'inline-flex' : 'w-full flex',
         positionClass('relative', classes),
         disabled && 'pointer-events-none',

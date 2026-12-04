@@ -6,7 +6,7 @@ With these extra utility classes we can control touch ripple "wave" color:
 
 | Class | CSS |  |
 | --- | --- | --- |
-| `.touch-ripple-primary` | `--c-touch-ripple-color: rgb(var(--c-primary-rgb) / 0.25)` | Primary-colored wave (default for buttons, links, steppers) |
+| `.touch-ripple-primary` | `--c-touch-ripple-color: color-mix(in srgb, var(--color-primary) 25%, transparent)` | Primary-colored wave (default for buttons, links, steppers) |
 | `.touch-ripple-white` | `--c-touch-ripple-color: rgba(255, 255, 255, 0.3)` | White wave, for filled or dark surfaces |
 | `.touch-ripple-black` | `--c-touch-ripple-color: rgba(0, 0, 0, 0.1)` | Black wave, for light surfaces (list items) |
 | `.touch-ripple-current` | `--c-touch-ripple-color: color-mix(in srgb, currentColor 15%, transparent)` | Wave tinted with the element's text color |

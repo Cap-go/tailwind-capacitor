@@ -41,7 +41,8 @@ expectations.push(
   [/\.active\\:range-thumb\\:scale-150\s*\{\s*&:active\s*\{\s*&::-webkit-slider-thumb/, 'active:range-thumb order'],
   [/\.c-touch-ripple-wave\s*\{[^}]*animation:\s*c-touch-ripple-in/, 'touch ripple wave'],
   [/@keyframes c-touch-ripple-in/, 'touch ripple keyframes'],
-  [/\.touch-ripple-primary\s*\{[^}]*--c-touch-ripple-color/, 'touch-ripple-primary'],
+  // Must not depend on --c-primary-rgb: plugin-base.js emits it comma-separated, so `rgb(x / a)` is invalid.
+  [/\.touch-ripple-primary\s*\{[^}]*--c-touch-ripple-color:\s*color-mix\(in srgb, var\(--color-primary\)/, 'touch-ripple-primary'],
   [/\.animate-preloader-ios\s*\{/, 'iOS preloader animation'],
   [/--animate-preloader-ios:\s*preloader-ios-spin/, 'iOS preloader animation token'],
   [/@keyframes preloader-ios-spin/, 'iOS preloader keyframes'],

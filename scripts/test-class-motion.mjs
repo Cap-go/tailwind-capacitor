@@ -93,3 +93,17 @@ assert.deepEqual(
   'class strings with duration-* but no transition-* property (implicit `transition: all`)',
 );
 console.log(`test-class-motion: ok (${checked} class strings)`);
+
+// Filled buttons use a primary background, so a primary focus ring drawn inside them is
+// invisible. Inset rings on Button/Stepper must follow the text color instead.
+{
+  const { ButtonClasses } = await import(pathToFileURL(join(classesDir, 'ButtonClasses.js')).href);
+  const { StepperClasses } = await import(pathToFileURL(join(classesDir, 'StepperClasses.js')).href);
+  const button = ButtonClasses(propsWith(''), stub(), stub(), stub()).base.common;
+  const stepper = StepperClasses(propsWith(''), stub()).button.common;
+  for (const [name, value] of [['Button', button], ['Stepper button', stepper]]) {
+    assert.match(value, /focus-visible:outline-current/, `${name} focus ring must contrast with its fill`);
+    assert.doesNotMatch(value, /focus-visible:outline-primary/, `${name} focus ring must not match a primary fill`);
+  }
+  console.log('test-class-motion: focus rings ok');
+}
