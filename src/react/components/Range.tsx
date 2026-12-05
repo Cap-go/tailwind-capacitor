@@ -68,14 +68,16 @@ const Range = (props) => {
     const percent = (value - min) / (max - min);
     setThumbOffset(percent * (1 - thumbPercentOffset));
   };
-  // Re-measure when the track width changes (fold/unfold, rotation, split
-  // view). Updating thumbPercentOffset re-runs updateThumbOffset below, so the
-  // thumb never keeps an offset computed for the previous screen width.
+  // Re-measure when the track or thumb width changes (fold/unfold, rotation,
+  // split view, responsive thumb size). Updating thumbPercentOffset re-runs
+  // updateThumbOffset below, so the thumb never keeps a stale offset.
   useEffect(() => {
     const track = trackBgRef.current;
+    const thumb = thumbWrapRef.current;
     if (typeof ResizeObserver !== 'undefined' && track) {
       const observer = new ResizeObserver(() => calcThumbOffset());
       observer.observe(track);
+      if (thumb) observer.observe(thumb);
       return () => observer.disconnect();
     }
     window.addEventListener('resize', calcThumbOffset);

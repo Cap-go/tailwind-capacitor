@@ -27,11 +27,8 @@ export const ToolbarClasses = (props, colors, classes) => {
         outline && (top ? 'hairline-b' : 'hairline-t'),
         bgClassName || bgClass
       ),
-      // A translucent bar uses only the translucent fill: keeping bgIos too
-      // would let an opaque theme surface (e.g. ios-dark-surface-2) win.
-      ios: translucent
-        ? cls('translucent', colors.translucentBgIos)
-        : colors.bgIos,
+      // translucentBgIos replaces the default bgIos (see *Colors.js).
+      ios: translucent ? colors.translucentBgIos : colors.bgIos,
       material: cls(`${colors.bgMaterial}`),
     },
     inner: {

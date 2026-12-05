@@ -71,12 +71,15 @@ const Toolbar = (props) => {
 
   useEffect(() => {
     if (hasHighlight && highlightElRef.current) {
-      const linksEl = highlightElRef.current.previousElementSibling;
-      // The links sit inside the inner row's pl-safe/pr-safe padding, so the
-      // highlight (left-safe) is sized against the row without the insets.
-      const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${linksEl.children.length})`;
-      const activeIndex = [...linksEl.children].indexOf(
-        linksEl.querySelector('.k-tabbar-link-active')
+      const linksEl = highlightElRef.current.parentElement;
+      const links = [...linksEl.children].filter(
+        (el) => el !== highlightElRef.current
+      );
+      // The highlight lives in the links row, so left-safe and these vars are
+      // the row's own insets (the ones its pl-safe/pr-safe use).
+      const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${links.length})`;
+      const activeIndex = links.indexOf(
+        linksEl.querySelector('.c-tabbar-link-active')
       );
 
       setHighlightStyle({
@@ -101,14 +104,17 @@ const Toolbar = (props) => {
       >
         {theme === 'ios' && !top && <div className={c.bgBlur} />}
         {(theme === 'material' || !top) && <div className={c.bg} />}
-        <div className={c.inner}>{children}</div>
-        {hasHighlight && (
-          <span
-            className={c.highlight}
-            style={highlightStyle}
-            ref={highlightElRef}
-          />
-        )}
+        <div className={c.inner}>
+          {children}
+          {/* Inside the row so left-safe and the width read the row's own insets. */}
+          {hasHighlight && (
+            <span
+              className={c.highlight}
+              style={highlightStyle}
+              ref={highlightElRef}
+            />
+          )}
+        </div>
       </ToolbarContext.Provider>
     </Component>
   );
