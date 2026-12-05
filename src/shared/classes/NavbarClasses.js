@@ -50,7 +50,8 @@ export const NavbarClasses = (props, colors, classes) => {
         outline && 'hairline-b',
         bgClassName || bgClass
       ),
-      ios: cls(colors.bgIos, translucent && 'translucent'),
+      // translucentBgIos replaces the default bgIos (see *Colors.js).
+      ios: translucent ? colors.translucentBgIos : colors.bgIos,
       material: `${colors.bgMaterial}`,
     },
     subnavbar: {

@@ -8,6 +8,27 @@
   padding-bottom: 1.5rem;
 }
 
+/*
+ * Wide screens (unfolded foldables, tablets, landscape): cap the line length
+ * and lay the demo blocks out in two columns instead of stretching each
+ * block across ~1000px.
+ */
+@media (min-width: 768px) {
+  .demo-page .demo-shell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 0.5rem;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .demo-page .demo-shell > * {
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
 .demo-shell .c-block-title {
   display: block;
   width: 100%;
@@ -68,9 +89,9 @@ body {
 #app > div:not(.fixed),
 #app .c-app:not(.fixed),
 #app .c-app > div:not(.fixed),
-#app .min-h-full:not(.fixed),
+#app .min-h-full:not(.fixed):not(#capture-bars *),
 #app .min-h-screen:not(.fixed),
-#app .h-full:not(.fixed):not(#capture-controls *) {
+#app .h-full:not(.fixed):not(.absolute):not(#capture-controls *):not(#capture-bars *) {
   display: block;
   position: relative !important;
   height: auto !important;
@@ -80,7 +101,7 @@ body {
 }
 
 .demo-page.safe-areas.c-page,
-.demo-page.no-safe-areas-top {
+#app .demo-page.absolute {
   position: relative !important;
   inset: auto !important;
   top: auto !important;
@@ -171,7 +192,7 @@ body {
   align-items: center !important;
 }
 
-.demo-page .h-full:not(.fixed) {
+.demo-page .h-full:not(.fixed):not(.absolute) {
   height: auto !important;
 }
 

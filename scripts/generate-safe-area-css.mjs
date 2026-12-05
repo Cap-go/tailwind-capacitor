@@ -52,6 +52,25 @@ const sides = [
   { side: 'right', pad: 'padding-right', margin: 'margin-right', areaSide: 'right' },
   { side: 'bottom', pad: 'padding-bottom', margin: 'margin-bottom', areaSide: 'bottom' },
   { side: 'left', pad: 'padding-left', margin: 'margin-left', areaSide: 'left' },
+  // Logical (RTL-aware) sides. Components use ps-4-safe / pe-4-safe /
+  // start-4-safe / end-4-safe, so these must exist or left/right insets
+  // (landscape notch, punch-hole cameras, foldable cover screens) are ignored.
+  {
+    side: 'start',
+    prefix: 's',
+    pad: 'padding-inline-start',
+    margin: 'margin-inline-start',
+    pos: 'inset-inline-start',
+    areaSide: 'start',
+  },
+  {
+    side: 'end',
+    prefix: 'e',
+    pad: 'padding-inline-end',
+    margin: 'margin-inline-end',
+    pos: 'inset-inline-end',
+    areaSide: 'end',
+  },
 ];
 
 function cssLength(key) {
@@ -66,31 +85,27 @@ function utilityNameFromSelector(selector) {
 
 const lines = [];
 
-for (const { side, pad, margin, areaSide } of sides) {
+for (const { side, prefix = side[0], pad, margin, pos = side, areaSide } of sides) {
   for (const key of spacingKeys) {
     const len = cssLength(key);
-    const selPt = joinSafeClassSelector(`p${side[0]}`, key, 'safe');
-    const selMt = joinSafeClassSelector(`m${side[0]}`, key, 'safe');
+    const selPt = joinSafeClassSelector(`p${prefix}`, key, 'safe');
+    const selMt = joinSafeClassSelector(`m${prefix}`, key, 'safe');
     const selPos = joinSafeClassSelector(side, key, 'safe');
 
     const blocks = [
       [selPt, `${pad}: calc(var(--c-safe-area-${areaSide}) + ${len});`],
       [selMt, `${margin}: calc(var(--c-safe-area-${areaSide}) + ${len});`],
-      [selPos, `${side}: calc(var(--c-safe-area-${areaSide}) + ${len});`],
+      [selPos, `${pos}: calc(var(--c-safe-area-${areaSide}) + ${len});`],
     ];
 
+    // Every key, fractional ones included, is registered with @utility so
+    // variants work (`md:ps-0.5-safe`). A plain class in `@layer utilities`
+    // gets no variants in Tailwind 4. The emitted selector is still escaped
+    // (`.ps-0\\.5-safe`).
     for (const [sel, decl] of blocks) {
-      if (!key.includes('.')) {
-        lines.push(`@utility ${utilityNameFromSelector(sel)} {`);
-        lines.push(`  ${decl}`);
-        lines.push('}');
-      } else {
-        lines.push(`@layer utilities {`);
-        lines.push(`  ${sel} {`);
-        lines.push(`    ${decl}`);
-        lines.push('  }');
-        lines.push('}');
-      }
+      lines.push(`@utility ${utilityNameFromSelector(sel)} {`);
+      lines.push(`  ${decl}`);
+      lines.push('}');
     }
   }
 }

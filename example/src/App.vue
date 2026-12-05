@@ -12,7 +12,7 @@
     />
 
     <App v-else :theme="platformTheme" :dark="darkMode">
-      <Page class="demo-page no-safe-areas-top">
+      <Page class="demo-page">
         <Navbar title="Tailwind Capacitor Demo" />
 
         <div class="p-4 pb-16 space-y-4 demo-shell">
@@ -51,6 +51,20 @@
               >
                 Dark
               </button>
+            </div>
+          </Block>
+
+          <Block strong inset>
+            <BlockTitle :with-block="false">Scenes</BlockTitle>
+            <div class="flex flex-wrap gap-2">
+              <a
+                v-for="name in SCENE_LINKS"
+                :key="name"
+                class="theme-chip no-underline"
+                :href="`?scene=${name}&theme=${platformTheme}${darkMode ? '&dark=1' : ''}`"
+              >
+                {{ name }}
+              </a>
             </div>
           </Block>
 
@@ -292,7 +306,10 @@ const CAPTURE_SCENES = new Set([
   'range',
   'navbar-scroll',
   'controls',
+  'bars',
+  'toast',
 ])
+const SCENE_LINKS = [...CAPTURE_SCENES]
 
 const platformTheme = ref('ios')
 const darkMode = ref(false)

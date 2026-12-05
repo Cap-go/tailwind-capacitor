@@ -14,7 +14,9 @@ export const ToastClasses = (props, colors, classes) => {
         `sm:rounded-lg duration-300`,
         colors.textIos,
         colors.bgIos,
-        translucent && 'translucent'
+        // The iOS toast is black; the light `translucent` fill made it white
+        // with white text.
+        translucent && 'translucent-dark'
       ),
       material: cls(
         `sm:rounded-2xl duration-200`,

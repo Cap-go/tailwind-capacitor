@@ -57,9 +57,10 @@ const Range = (props) => {
   const valueWidth = (((value || 0) - min) / (max - min)) * 100;
 
   const calcThumbOffset = () => {
-    if (!thumbWrapRef.current) return;
+    if (!thumbWrapRef.current || !trackBgRef.current) return;
     const thumbWidth = thumbWrapRef.current.offsetWidth;
     const trackWidth = trackBgRef.current.offsetWidth;
+    if (!trackWidth) return;
     const percentOffset = thumbWidth / trackWidth;
     setThumbPercentOffset(percentOffset);
   };
@@ -67,22 +68,30 @@ const Range = (props) => {
     const percent = (value - min) / (max - min);
     setThumbOffset(percent * (1 - thumbPercentOffset));
   };
-  const onResize = () => {
-    calcThumbOffset();
-    updateThumbOffset();
-  };
+  // Re-measure when the track or thumb width changes (fold/unfold, rotation,
+  // split view, responsive thumb size). Updating thumbPercentOffset re-runs
+  // updateThumbOffset below, so the thumb never keeps a stale offset.
   useEffect(() => {
-    window.addEventListener('resize', onResize);
+    const track = trackBgRef.current;
+    const thumb = thumbWrapRef.current;
+    if (typeof ResizeObserver !== 'undefined' && track) {
+      const observer = new ResizeObserver(() => calcThumbOffset());
+      observer.observe(track);
+      if (thumb) observer.observe(thumb);
+      return () => observer.disconnect();
+    }
+    window.addEventListener('resize', calcThumbOffset);
     return () => {
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', calcThumbOffset);
     };
-  });
+    // A new `component` replaces the track node: observe and measure the new one.
+  }, [component]);
   useLayoutEffect(() => {
     calcThumbOffset();
-  }, []);
+  }, [component]);
   useLayoutEffect(() => {
     updateThumbOffset();
-  }, [value]);
+  }, [value, min, max, thumbPercentOffset]);
 
   return (
     <Component

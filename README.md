@@ -143,6 +143,12 @@ npm run build:example-react
 
 No `tailwind.config.js`. Capacitor safe areas, platform variants (`ios`, `android`, `capacitor`, …), and utilities ship in `registry/capacitor/styles/`.
 
+### Safe areas and foldables
+
+Add `viewport-fit=cover` to your viewport meta tag so `env(safe-area-inset-*)` reports the notch, status bar and camera cutouts. `App` (or any `.safe-areas` element) maps them to `--c-safe-area-{top,right,bottom,left}`, and every spacing step has physical and logical safe utilities: `pt-4-safe`, `pl-4-safe`, `ps-4-safe` / `pe-4-safe` (padding-inline), `ms-2-safe` / `me-2-safe`, `start-4-safe` / `end-4-safe`. Logical utilities follow `dir="rtl"`. Side insets matter on landscape phones, punch-hole Android cameras and foldable cover screens (for example the camera column on the iPhone Duo cover screen).
+
+On wide screens (`md`, 768px and up, such as an unfolded foldable) the `Sheet` is centred and capped at `max-w-2xl`; add `md:max-w-none!` to keep it full width. `Popup` stays inside the top and bottom insets when it is centred.
+
 ## Credits
 
 Tailwind Capacitor is a fork of [Konsta UI](https://github.com/konstaui/konstaui) and [Tailwind CSS](https://tailwindcss.com/).
