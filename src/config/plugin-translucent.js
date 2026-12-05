@@ -7,6 +7,9 @@ module.exports = plugin(function({ addUtilities }) {
       '-webkit-backdrop-filter': 'blur(10px)',
       background: 'rgba(255, 255, 255, 0.9)',
     },
+    ':where(.dark, .dark *).translucent': {
+      background: 'rgba(29, 29, 31, 0.9)',
+    },
     '.translucent-dark': {
       'backdrop-filter': 'blur(10px)',
       '-webkit-backdrop-filter': 'blur(10px)',

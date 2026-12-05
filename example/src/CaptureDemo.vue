@@ -1,11 +1,11 @@
 <template>
-  <div class="demo-capture-root min-h-screen w-full text-slate-900 dark:text-white">
+  <div class="demo-capture-root safe-areas min-h-screen w-full text-slate-900 dark:text-white">
     <div
       v-if="isOverlayScene"
       aria-hidden="true"
       class="capture-page-bg fixed inset-0 z-0 bg-gradient-to-br from-sky-300 via-violet-200 to-emerald-200 dark:from-zinc-950 dark:via-indigo-950 dark:to-zinc-900"
     >
-      <div class="p-8 pt-14 max-w-2xl">
+      <div class="pt-14-safe pb-8 pl-8-safe pr-8-safe max-w-2xl">
         <h1 class="text-2xl font-bold text-slate-900 dark:text-white">
           Demo page behind overlay
         </h1>
@@ -37,7 +37,9 @@
       :class="
         isOverlayScene
           ? 'bg-transparent'
-          : 'flex flex-col items-center justify-center px-6 py-12'
+          : isFullBleedScene
+            ? ''
+            : 'flex flex-col items-center justify-center pt-12-safe pb-12-safe pl-6-safe pr-6-safe'
       "
       :style="
         isOverlayScene
@@ -97,6 +99,24 @@
           Popup surface
         </div>
       </Popup>
+
+      <template v-else-if="scene === 'toast'">
+        <Notification
+          opened
+          :ios="isIos"
+          :material="!isIos"
+          title="Tailwind Capacitor"
+          title-right-text="now"
+          subtitle="Notification"
+          text="Centred on wide screens, below the status bar and cutout."
+        />
+        <Toast opened position="center" :ios="isIos" :material="!isIos">
+          <div class="shrink">Toast stays inside the safe area</div>
+          <template #button>
+            <Button clear inline :ios="isIos" :material="!isIos">Undo</Button>
+          </template>
+        </Toast>
+      </template>
 
       <Panel
         v-else-if="scene === 'panel'"
@@ -206,15 +226,47 @@
       </div>
 
       <div
+        v-else-if="scene === 'bars'"
+        id="capture-bars"
+        class="w-full min-h-dvh pb-24-safe"
+      >
+        <Navbar title="Navbar" subtitle="Left and right safe areas" :ios="isIos" :material="!isIos">
+          <template #left>
+            <NavbarBackLink :ios="isIos" :material="!isIos" @click.prevent />
+          </template>
+          <template #right>
+            <Link navbar :ios="isIos" :material="!isIos">Edit</Link>
+          </template>
+        </Navbar>
+        <List strong inset :ios="isIos" :material="!isIos">
+          <ListItem title="Inset list row" after="Detail" :ios="isIos" :material="!isIos" />
+          <ListItem title="Another row" after="42" :ios="isIos" :material="!isIos" />
+        </List>
+        <List strong :ios="isIos" :material="!isIos">
+          <ListItem title="Full-width list row" after="Detail" :ios="isIos" :material="!isIos" />
+          <ListItem title="Text keeps clear of side cutouts" :ios="isIos" :material="!isIos" />
+        </List>
+        <MenuList strong inset :ios="isIos" :material="!isIos">
+          <MenuListItem title="Menu item A" :ios="isIos" :material="!isIos" />
+          <MenuListItem title="Menu item B" :ios="isIos" :material="!isIos" />
+        </MenuList>
+        <Tabbar labels class="fixed bottom-0 start-0 z-30" :ios="isIos" :material="!isIos">
+          <TabbarLink active label="Home" :ios="isIos" :material="!isIos" />
+          <TabbarLink label="Search" :ios="isIos" :material="!isIos" />
+          <TabbarLink label="Settings" :ios="isIos" :material="!isIos" />
+        </Tabbar>
+      </div>
+
+      <div
         v-else-if="scene === 'navbar-scroll'"
         id="capture-navbar"
-        class="demo-page no-safe-areas-top w-full min-h-[240vh]"
+        class="demo-page w-full min-h-[240vh]"
       >
         <Navbar title="Tailwind Capacitor Demo" />
         <div
           v-for="n in 24"
           :key="n"
-          class="capture-scroll-block mx-4 my-3 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900"
+          class="capture-scroll-block ms-4-safe me-4-safe my-3 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-zinc-900"
         >
           Scroll block {{ n }}
         </div>
@@ -247,6 +299,16 @@ import {
   SegmentedButton,
   Stepper,
   Chip,
+  Toast,
+  Notification,
+  List,
+  ListItem,
+  MenuList,
+  MenuListItem,
+  Tabbar,
+  TabbarLink,
+  Link,
+  NavbarBackLink,
 } from '@/capacitor/index.js'
 
 const props = defineProps({
@@ -262,9 +324,13 @@ const OVERLAY_SCENES = new Set([
   'popover',
   'popup',
   'panel',
+  'toast',
 ])
 
+const FULL_BLEED_SCENES = new Set(['bars', 'navbar-scroll'])
+
 const isOverlayScene = computed(() => OVERLAY_SCENES.has(props.scene))
+const isFullBleedScene = computed(() => FULL_BLEED_SCENES.has(props.scene))
 const isIos = computed(() => props.platformTheme === 'ios')
 const toggleA = ref(false)
 const seg = ref(0)

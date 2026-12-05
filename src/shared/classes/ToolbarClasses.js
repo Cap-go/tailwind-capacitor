@@ -37,7 +37,7 @@ export const ToolbarClasses = (props, colors, classes) => {
       ),
       ios: cls('pl-2-safe pr-2-safe', tabbarIcons ? 'h-12.5' : 'h-11'),
       material: cls(
-        !tabbar ? 'pl-2-safe pr-2-safe' : '',
+        !tabbar ? 'pl-2-safe pr-2-safe' : 'pl-safe pr-safe',
         tabbarIcons ? 'h-20' : 'h-14'
       ),
     },

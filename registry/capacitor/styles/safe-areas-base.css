@@ -4,10 +4,18 @@
     --c-safe-area-right: 0px;
     --c-safe-area-top: 0px;
     --c-safe-area-bottom: 0px;
+  }
+  /*
+   * Logical insets are re-resolved on every element. Declaring them only on
+   * :root froze them to 0px: custom properties inherit their computed value,
+   * so `.safe-areas` / `.no-safe-areas-*` overrides of --c-safe-area-left/right
+   * never reached ps-*-safe, pe-*-safe, start-*-safe or end-*-safe.
+   */
+  :where(*, ::before, ::after) {
     --c-safe-area-start: var(--c-safe-area-left);
     --c-safe-area-end: var(--c-safe-area-right);
   }
-  [dir='rtl'] {
+  :where([dir='rtl'], [dir='rtl'] *, [dir='rtl'] ::before, [dir='rtl'] ::after) {
     --c-safe-area-start: var(--c-safe-area-right);
     --c-safe-area-end: var(--c-safe-area-left);
   }

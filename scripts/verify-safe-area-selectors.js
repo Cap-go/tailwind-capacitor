@@ -39,7 +39,40 @@ async function assertGeneratedCss() {
   );
 }
 
+// Components use logical safe-area utilities (ListItem ps-4-safe / pe-4-safe,
+// Toast sm:start-4-safe / sm:end-4-safe). They must be generated, and the
+// logical vars must be re-resolved per element; otherwise left/right insets
+// (landscape notch, punch-hole cameras, foldable cover screens) are ignored.
+async function assertLogicalSafeAreaUtilities() {
+  const from = `${process.cwd()}/registry/capacitor/styles/tailwind-capacitor.css`;
+  const css = readFileSync(from, 'utf8');
+  const probe = `${css}\n@source inline("ps-4-safe pe-4-safe ms-2-safe me-2-safe start-4-safe end-4-safe");\n`;
+  const result = await postcss([tailwindcss()]).process(probe, { from });
+  const expectations = {
+    '.ps-4-safe': 'padding-inline-start: calc(var(--c-safe-area-start) + 1rem)',
+    '.pe-4-safe': 'padding-inline-end: calc(var(--c-safe-area-end) + 1rem)',
+    '.ms-2-safe': 'margin-inline-start: calc(var(--c-safe-area-start) + 0.5rem)',
+    '.me-2-safe': 'margin-inline-end: calc(var(--c-safe-area-end) + 0.5rem)',
+    '.start-4-safe': 'inset-inline-start: calc(var(--c-safe-area-start) + 1rem)',
+    '.end-4-safe': 'inset-inline-end: calc(var(--c-safe-area-end) + 1rem)',
+  };
+  for (const [selector, declaration] of Object.entries(expectations)) {
+    const block = result.css.split(`${selector} {`)[1];
+    assert.ok(block, `expected ${selector} utility in generated CSS`);
+    assert.ok(
+      block.slice(0, block.indexOf('}')).includes(declaration),
+      `expected ${selector} to contain "${declaration}"`,
+    );
+  }
+  assert.match(
+    result.css,
+    /:where\(\*, ::before, ::after\) \{\s*--c-safe-area-start: var\(--c-safe-area-left\);/,
+    'logical safe-area vars must be resolved on every element, not only :root',
+  );
+}
+
 assertGeneratedCss()
+  .then(assertLogicalSafeAreaUtilities)
   .then(() => {
     console.log('verify-safe-area-selectors: ok');
   })
