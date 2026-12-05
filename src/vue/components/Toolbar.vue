@@ -66,6 +66,7 @@
       const highlightStyle = ref({
         transform: '',
         width: '',
+        visibility: '',
       });
       const theme = useTheme({}, context);
       const hasHighlight = computed(
@@ -101,15 +102,19 @@
           // are the row's own insets (the ones its pl-safe/pr-safe use).
           const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${links.length})`;
           const transform = `translateX(${activeIndex * 100}%)`;
+          // No active link: hide it rather than leave it in the inset gutter.
+          const visibility = activeIndex < 0 ? 'hidden' : '';
 
           if (
             width !== highlightStyle.value.width ||
-            transform !== highlightStyle.value.transform
+            transform !== highlightStyle.value.transform ||
+            visibility !== highlightStyle.value.visibility
           ) {
             highlightStyle.value = {
               ...highlightStyle.value,
               width,
               transform,
+              visibility,
             };
           }
         }

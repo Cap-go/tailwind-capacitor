@@ -41,6 +41,7 @@ const Toolbar = (props) => {
   const [highlightStyle, setHighlightStyle] = useState({
     transform: '',
     width: '',
+    visibility: undefined as 'hidden' | undefined,
   });
   const theme = useTheme({ ios, material });
   const themeClasses = useThemeClasses({ ios, material });
@@ -86,6 +87,8 @@ const Toolbar = (props) => {
         ...highlightStyle,
         width,
         transform: `translateX(${activeIndex * 100}%)`,
+        // No active link: hide it rather than leave it in the inset gutter.
+        visibility: activeIndex < 0 ? 'hidden' : undefined,
       });
     }
   }, [children]);
