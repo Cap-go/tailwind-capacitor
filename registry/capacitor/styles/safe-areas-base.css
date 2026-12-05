@@ -6,18 +6,34 @@
     --c-safe-area-bottom: 0px;
   }
   /*
-   * Logical insets are re-resolved on every element. Declaring them only on
-   * :root froze them to 0px: custom properties inherit their computed value,
-   * so `.safe-areas` / `.no-safe-areas-*` overrides of --c-safe-area-left/right
-   * never reached ps-*-safe, pe-*-safe, start-*-safe or end-*-safe.
+   * Logical insets are re-resolved on every element and pseudo-element.
+   * Declaring them only on :root froze them to 0px: custom properties inherit
+   * their computed value, so `.safe-areas` / `.no-safe-areas-*` overrides of
+   * --c-safe-area-left/right never reached ps-*-safe, pe-*-safe, start-*-safe
+   * or end-*-safe. Pseudo-elements are not valid inside :where(), so they get
+   * their own selectors.
+   *
+   * --c-safe-area-rtl (0 or 1) is set on every [dir] element and inherits, so
+   * the nearest dir attribute wins: a dir="ltr" subtree inside an RTL page maps
+   * start/end back to left/right.
    */
-  :where(*, ::before, ::after) {
-    --c-safe-area-start: var(--c-safe-area-left);
-    --c-safe-area-end: var(--c-safe-area-right);
+  :where([dir='ltr']) {
+    --c-safe-area-rtl: 0;
   }
-  :where([dir='rtl'], [dir='rtl'] *, [dir='rtl'] ::before, [dir='rtl'] ::after) {
-    --c-safe-area-start: var(--c-safe-area-right);
-    --c-safe-area-end: var(--c-safe-area-left);
+  :where([dir='rtl']) {
+    --c-safe-area-rtl: 1;
+  }
+  :where(*),
+  :where(*)::before,
+  :where(*)::after {
+    --c-safe-area-start: calc(
+      var(--c-safe-area-left) * (1 - var(--c-safe-area-rtl, 0)) +
+        var(--c-safe-area-right) * var(--c-safe-area-rtl, 0)
+    );
+    --c-safe-area-end: calc(
+      var(--c-safe-area-right) * (1 - var(--c-safe-area-rtl, 0)) +
+        var(--c-safe-area-left) * var(--c-safe-area-rtl, 0)
+    );
   }
   @supports (left: env(safe-area-inset-left)) {
     .safe-areas {

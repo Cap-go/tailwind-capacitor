@@ -72,14 +72,16 @@ const Toolbar = (props) => {
   useEffect(() => {
     if (hasHighlight && highlightElRef.current) {
       const linksEl = highlightElRef.current.previousElementSibling;
-      const width = (1 / linksEl.children.length) * 100;
+      // The links sit inside the inner row's pl-safe/pr-safe padding, so the
+      // highlight (left-safe) is sized against the row without the insets.
+      const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${linksEl.children.length})`;
       const activeIndex = [...linksEl.children].indexOf(
         linksEl.querySelector('.k-tabbar-link-active')
       );
 
       setHighlightStyle({
         ...highlightStyle,
-        width: `${width}%`,
+        width,
         transform: `translateX(${activeIndex * 100}%)`,
       });
     }

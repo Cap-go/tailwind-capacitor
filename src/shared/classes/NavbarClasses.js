@@ -50,10 +50,11 @@ export const NavbarClasses = (props, colors, classes) => {
         outline && 'hairline-b',
         bgClassName || bgClass
       ),
-      ios: cls(
-        colors.bgIos,
-        translucent && cls('translucent', colors.translucentBgIos)
-      ),
+      // A translucent bar uses only the translucent fill: keeping bgIos too
+      // would let an opaque theme surface (e.g. ios-dark-surface-2) win.
+      ios: translucent
+        ? cls('translucent', colors.translucentBgIos)
+        : colors.bgIos,
       material: `${colors.bgMaterial}`,
     },
     subnavbar: {

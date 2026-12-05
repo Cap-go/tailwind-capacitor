@@ -98,18 +98,14 @@ for (const { side, prefix = side[0], pad, margin, pos = side, areaSide } of side
       [selPos, `${pos}: calc(var(--c-safe-area-${areaSide}) + ${len});`],
     ];
 
+    // Every key, fractional ones included, is registered with @utility so
+    // variants work (`md:ps-0.5-safe`). A plain class in `@layer utilities`
+    // gets no variants in Tailwind 4. The emitted selector is still escaped
+    // (`.ps-0\\.5-safe`).
     for (const [sel, decl] of blocks) {
-      if (!key.includes('.')) {
-        lines.push(`@utility ${utilityNameFromSelector(sel)} {`);
-        lines.push(`  ${decl}`);
-        lines.push('}');
-      } else {
-        lines.push(`@layer utilities {`);
-        lines.push(`  ${sel} {`);
-        lines.push(`    ${decl}`);
-        lines.push('  }');
-        lines.push('}');
-      }
+      lines.push(`@utility ${utilityNameFromSelector(sel)} {`);
+      lines.push(`  ${decl}`);
+      lines.push('}');
     }
   }
 }

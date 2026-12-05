@@ -27,10 +27,11 @@ export const ToolbarClasses = (props, colors, classes) => {
         outline && (top ? 'hairline-b' : 'hairline-t'),
         bgClassName || bgClass
       ),
-      ios: cls(
-        colors.bgIos,
-        translucent && cls('translucent', colors.translucentBgIos)
-      ),
+      // A translucent bar uses only the translucent fill: keeping bgIos too
+      // would let an opaque theme surface (e.g. ios-dark-surface-2) win.
+      ios: translucent
+        ? cls('translucent', colors.translucentBgIos)
+        : colors.bgIos,
       material: cls(`${colors.bgMaterial}`),
     },
     inner: {
@@ -47,7 +48,7 @@ export const ToolbarClasses = (props, colors, classes) => {
     highlight: {
       common: cls(
         top ? 'bottom-0' : 'top-0',
-        'absolute left-0 w-full h-0.5 duration-250 ease-material-in motion-reduce:transition-none pointer-events-none transition-transform'
+        'absolute left-safe w-full h-0.5 duration-250 ease-material-in motion-reduce:transition-none pointer-events-none transition-transform'
       ),
       ios: colors.tabbarHighlightBgIos,
       material: colors.tabbarHighlightBgMaterial,

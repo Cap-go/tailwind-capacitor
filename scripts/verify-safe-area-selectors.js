@@ -27,15 +27,22 @@ assertSafeAreaSourceCss();
 async function assertGeneratedCss() {
   const from = `${process.cwd()}/registry/capacitor/styles/tailwind-capacitor.css`;
   const css = readFileSync(from, 'utf8');
-  const result = await postcss([tailwindcss()]).process(css, { from });
+  // Safe-area utilities are registered with @utility, so they are emitted on
+  // demand: request a fractional one and a variant of one.
+  const probe = `${css}\n@source inline("top-0.5-safe md:ps-0.5-safe");\n`;
+  const result = await postcss([tailwindcss()]).process(probe, { from });
 
   assert.ok(
     !/\.[a-z]+-\d+\.\d+-safe/.test(result.css),
     'found unescaped fractional safe-area selector in generated CSS',
   );
   assert.ok(
-    result.css.includes('top-0\\.5-safe') || result.css.includes('.top-0\\.5-safe'),
+    result.css.includes('.top-0\\.5-safe {'),
     'expected escaped top-0.5-safe utility in generated CSS',
+  );
+  assert.ok(
+    result.css.includes('.md\\:ps-0\\.5-safe {'),
+    'fractional safe-area utilities must support variants (md:ps-0.5-safe)',
   );
 }
 
@@ -64,11 +71,24 @@ async function assertLogicalSafeAreaUtilities() {
       `expected ${selector} to contain "${declaration}"`,
     );
   }
-  assert.match(
-    result.css,
-    /:where\(\*, ::before, ::after\) \{\s*--c-safe-area-start: var\(--c-safe-area-left\);/,
-    'logical safe-area vars must be resolved on every element, not only :root',
+  // Logical vars are re-resolved on every element and pseudo-element (not only
+  // :root); the nearest [dir] picks the mapping through --c-safe-area-rtl.
+  const logicalRule = result.css.match(
+    /:where\(\*\),\s*:where\(\*\)::before,\s*:where\(\*\)::after \{([^}]*)\}/,
   );
+  assert.ok(
+    logicalRule,
+    'logical safe-area vars must be resolved on every element and pseudo-element',
+  );
+  const compact = logicalRule[1].replace(/\s+/g, ' ');
+  for (const declaration of [
+    '--c-safe-area-start: calc( var(--c-safe-area-left) * (1 - var(--c-safe-area-rtl, 0)) + var(--c-safe-area-right) * var(--c-safe-area-rtl, 0) )',
+    '--c-safe-area-end: calc( var(--c-safe-area-right) * (1 - var(--c-safe-area-rtl, 0)) + var(--c-safe-area-left) * var(--c-safe-area-rtl, 0) )',
+  ]) {
+    assert.ok(compact.includes(declaration), `expected "${declaration}"`);
+  }
+  assert.match(result.css, /:where\(\[dir='rtl'\]\) \{\s*--c-safe-area-rtl: 1;/);
+  assert.match(result.css, /:where\(\[dir='ltr'\]\) \{\s*--c-safe-area-rtl: 0;/);
 }
 
 assertGeneratedCss()

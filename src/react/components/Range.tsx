@@ -82,10 +82,11 @@ const Range = (props) => {
     return () => {
       window.removeEventListener('resize', calcThumbOffset);
     };
-  }, []);
+    // A new `component` replaces the track node: observe and measure the new one.
+  }, [component]);
   useLayoutEffect(() => {
     calcThumbOffset();
-  }, []);
+  }, [component]);
   useLayoutEffect(() => {
     updateThumbOffset();
   }, [value, min, max, thumbPercentOffset]);

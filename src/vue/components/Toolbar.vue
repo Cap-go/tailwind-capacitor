@@ -93,7 +93,9 @@
           const activeIndex = [...linksEl.children].indexOf(
             linksEl.querySelector('.c-tabbar-link-active')
           );
-          const width = `${(1 / linksEl.children.length) * 100}%`;
+          // The links sit inside the inner row's pl-safe/pr-safe padding, so the
+          // highlight (left-safe) is sized against the row without the insets.
+          const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${linksEl.children.length})`;
           const transform = `translateX(${activeIndex * 100}%)`;
 
           if (
