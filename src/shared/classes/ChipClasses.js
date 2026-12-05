@@ -34,6 +34,6 @@ export const ChipClasses = (props, colors) => {
       material: '-ms-2',
     },
     deleteButton:
-      '-me-2 -my-1 ms-1 h-full flex items-center justify-center w-6 cursor-pointer opacity-50 active:opacity-100 select-none',
+      'relative -me-2 -my-1 ms-1 h-full flex items-center justify-center w-6 cursor-pointer opacity-50 active:opacity-100 select-none after:absolute after:-inset-x-2.5 after:-inset-y-2',
   };
 };

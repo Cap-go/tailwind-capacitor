@@ -13,6 +13,9 @@ export const PreloaderClasses = (props, colors, theme) => {
     },
     inner: {
       common: `block w-full h-full`,
+      // iOS spinner: 8 spokes stepping around once per second (slower when motion is reduced).
+      ios: 'animate-preloader-ios motion-reduce:[animation-duration:2s]',
+      material: 'motion-reduce:[&_svg]:[animation-duration:2s]',
     },
   };
 };

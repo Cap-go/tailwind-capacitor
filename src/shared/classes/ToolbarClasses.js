@@ -44,7 +44,7 @@ export const ToolbarClasses = (props, colors, classes) => {
     highlight: {
       common: cls(
         top ? 'bottom-0' : 'top-0',
-        'absolute left-0 w-full h-0.5 duration-200 pointer-events-none transition-transform'
+        'absolute left-0 w-full h-0.5 duration-250 ease-material-in motion-reduce:transition-none pointer-events-none transition-transform'
       ),
       ios: colors.tabbarHighlightBgIos,
       material: colors.tabbarHighlightBgMaterial,

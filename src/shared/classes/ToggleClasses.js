@@ -6,7 +6,9 @@ export const ToggleClasses = (props, colors, classes, dark) => {
     base: {
       common: cls(
         positionClass('relative', classes),
-        `cursor-pointer select-none inline-block align-middle relative duration-300 rounded-full group`,
+        `cursor-pointer select-none inline-block align-middle relative transition-colors duration-250 ease-material-in rounded-full group`,
+        // The input is visually hidden but focusable, so keyboard users get a ring.
+        'has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary',
         dark('dark:touch-ripple-white')
       ),
       ios: 'h-8 w-13 p-0.5',
@@ -22,7 +24,7 @@ export const ToggleClasses = (props, colors, classes, dark) => {
     },
     inner: {
       ios: cls(
-        'w-full h-full bg-white rounded-full block duration-300 transform',
+        'w-full h-full bg-white rounded-full block transition-transform duration-250 ease-material-in motion-reduce:transition-none transform',
         dark('dark:bg-transparent')
       ),
       notChecked: {},
@@ -31,7 +33,8 @@ export const ToggleClasses = (props, colors, classes, dark) => {
       },
     },
     thumbWrap: {
-      common: 'rounded-full absolute duration-300 transform',
+      common:
+        'rounded-full absolute transition-transform duration-250 ease-material-in motion-reduce:transition-none transform',
       ios: 'w-7 h-7 start-0.5 top-0.5',
       material: 'w-6 h-6 start-0.5 top-0.5',
       checked: {
@@ -42,7 +45,7 @@ export const ToggleClasses = (props, colors, classes, dark) => {
     },
     thumb: {
       common:
-        'w-full h-full rounded-full absolute duration-300 transform start-0 top-0',
+        'w-full h-full rounded-full absolute transition-[transform,translate,scale,background-color] duration-250 ease-material-in motion-reduce:transition-colors transform start-0 top-0',
       ios: 'shadow-ios-toggle',
       material: 'group-active:scale-[1.1]',
       checked: {
@@ -55,7 +58,8 @@ export const ToggleClasses = (props, colors, classes, dark) => {
       },
     },
     input: {
-      common: 'hidden',
+      // Visually hidden, but still reachable by keyboard and screen readers.
+      common: 'sr-only',
     },
   };
 };

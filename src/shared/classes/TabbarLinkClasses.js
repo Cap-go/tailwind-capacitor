@@ -21,7 +21,7 @@ export const TabbarLinkClasses = (
     },
     iconBg: {
       common:
-        'absolute left-0 top-0 w-full h-full rounded-full duration-200 -z-10 pointer-events-none',
+        'absolute left-0 top-0 w-full h-full rounded-full transition-[transform,scale,opacity,background-color] duration-200 ease-material-in motion-reduce:transition-[opacity,background-color] -z-10 pointer-events-none',
       ios: cls(active ? colors.iconBgActiveIos : colors.iconBgIos),
       material: cls(
         active ? colors.iconBgActiveMaterial : colors.iconBgMaterial,

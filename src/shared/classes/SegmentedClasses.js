@@ -31,7 +31,7 @@ export const SegmentedClasses = (props, colors, darkClasses) => {
     },
     strongHighlight: {
       common: cls(
-        'absolute start-0.5 top-0.5 bottom-0.5 !ms-0 pointer-events-none duration-200',
+        'absolute start-0.5 top-0.5 bottom-0.5 !ms-0 pointer-events-none transition-transform duration-250 ease-material-in motion-reduce:transition-none',
         rounded && 'rounded-full',
         `bg-white shadow`,
         darkClasses('dark:bg-neutral-600 dark:shadow-md')

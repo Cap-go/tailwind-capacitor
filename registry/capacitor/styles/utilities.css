@@ -158,6 +158,78 @@
   }
 }
 
+/* Ripple colors for the Material components' JS touch ripple (.c-touch-ripple-wave). */
+@utility touch-ripple-primary {
+  /* --c-primary-rgb is comma-separated when plugin-base.js is loaded, so mix the full color instead. */
+  --c-touch-ripple-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+@utility touch-ripple-white {
+  --c-touch-ripple-color: rgba(255, 255, 255, 0.3);
+}
+@utility touch-ripple-black {
+  --c-touch-ripple-color: rgba(0, 0, 0, 0.1);
+}
+@utility touch-ripple-current {
+  --c-touch-ripple-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+/* Wave injected by the components' touch ripple hook (src/shared/touch-ripple-class.js).
+   It grows with a strong ease-out while pressed and fades out on release; only
+   transform and opacity animate. */
+@layer components {
+  .c-touch-ripple-wave {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    padding: 0;
+    font-size: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background-color: var(--c-touch-ripple-color, rgba(0, 0, 0, 0.1));
+    transform: translate3d(0, 0, 0) scale(0);
+    animation: c-touch-ripple-in 250ms var(--ease-material-in) forwards;
+  }
+  .c-touch-ripple-wave.c-touch-ripple-wave-in {
+    transform: var(--c-ripple-transform);
+  }
+  .c-touch-ripple-wave.c-touch-ripple-wave-out {
+    transform: var(--c-ripple-transform);
+    animation: c-touch-ripple-out 300ms var(--ease-material-in) forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* No growing circle: the full-size wave just fades in and out. */
+    .c-touch-ripple-wave {
+      transform: var(--c-ripple-transform);
+      animation-name: c-touch-ripple-fade-in;
+    }
+  }
+}
+@keyframes c-touch-ripple-in {
+  from {
+    transform: translate3d(0, 0, 0) scale(0);
+  }
+  to {
+    transform: var(--c-ripple-transform);
+  }
+}
+@keyframes c-touch-ripple-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes c-touch-ripple-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @utility range {
   -webkit-appearance: none;
   appearance: none;

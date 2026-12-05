@@ -6,7 +6,7 @@ export const ProgressbarClasses = (colors) => {
       material: colors.trackBgMaterial,
     },
     inner: {
-      common: `block duration-200 w-full h-full`,
+      common: `block transition-transform duration-200 ease-material-in w-full h-full`,
       ios: colors.bgIos,
       material: colors.bgMaterial,
     },

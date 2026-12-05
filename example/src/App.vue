@@ -291,6 +291,7 @@ const CAPTURE_SCENES = new Set([
   'progressbar-material',
   'range',
   'navbar-scroll',
+  'controls',
 ])
 
 const platformTheme = ref('ios')

@@ -10,6 +10,14 @@
   --ease-material-in: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-material-in-popup: cubic-bezier(0, 0, 0.2, 1);
   --shadow-ios-toggle: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+
+  /* iOS activity indicator: 8 spokes, one step per 1/8 turn. */
+  --animate-preloader-ios: preloader-ios-spin 1s steps(8, end) infinite;
+  @keyframes preloader-ios-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 @layer base {

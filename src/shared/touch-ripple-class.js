@@ -38,7 +38,8 @@ export class TouchRipple {
     // eslint-disable-next-line
     ripple.rippleWaveEl = document.createElement('span');
     ripple.rippleWaveEl.classList.add('c-touch-ripple-wave');
-    ripple.rippleWaveEl.setAttribute('hidden', '');
+    // Decorative only. Not `hidden`: Tailwind's preflight forces [hidden] to display: none.
+    ripple.rippleWaveEl.setAttribute('aria-hidden', 'true');
 
     ripple.rippleWaveEl.style = `
       width: ${diameter}px;
