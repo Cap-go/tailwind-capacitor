@@ -27,7 +27,10 @@ export const ToolbarClasses = (props, colors, classes) => {
         outline && (top ? 'hairline-b' : 'hairline-t'),
         bgClassName || bgClass
       ),
-      ios: cls(colors.bgIos, translucent && 'translucent'),
+      ios: cls(
+        colors.bgIos,
+        translucent && cls('translucent', colors.translucentBgIos)
+      ),
       material: cls(`${colors.bgMaterial}`),
     },
     inner: {

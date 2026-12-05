@@ -92,10 +92,6 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   background: rgba(255, 255, 255, 0.9);
-  /* Dark mode: a white 90% fill hid white navbar/toolbar text. */
-  &:where(.dark, .dark *) {
-    background: rgba(29, 29, 31, 0.9);
-  }
 }
 @utility translucent-dark {
   backdrop-filter: blur(10px);
