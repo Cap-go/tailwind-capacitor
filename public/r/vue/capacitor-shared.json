@@ -970,7 +970,7 @@
     },
     {
       "path": "src/shared/cls.js",
-      "content": "export function cls(...args) {\n  const classes = [];\n  args.forEach((arg) => {\n    if (typeof arg === 'object' && arg.constructor === Object) {\n      Object.keys(arg).forEach((key) => {\n        if (arg[key]) classes.push(key);\n      });\n    } else if (Array.isArray(arg)) {\n      classes.push(...arg);\n    } else if (typeof arg === 'function') {\n      classes.push(arg());\n    } else if (arg && arg.value) {\n      classes.push(arg.value);\n    } else if (arg) classes.push(arg);\n  });\n  const uniqueClasses = [];\n  classes.forEach((c) => {\n    if (uniqueClasses.indexOf(c) < 0) uniqueClasses.push(c);\n  });\n  return uniqueClasses.filter((c) => !!c).join(' ');\n}\n",
+      "content": "export function cls(...args) {\n  const classes = [];\n  args.forEach((arg) => {\n    if (arg && typeof arg === 'object' && arg.constructor === Object) {\n      Object.keys(arg).forEach((key) => {\n        if (arg[key]) classes.push(key);\n      });\n    } else if (Array.isArray(arg)) {\n      classes.push(...arg);\n    } else if (typeof arg === 'function') {\n      classes.push(arg());\n    } else if (arg && arg.value) {\n      classes.push(arg.value);\n    } else if (arg) classes.push(arg);\n  });\n  const uniqueClasses = [];\n  classes.forEach((c) => {\n    if (uniqueClasses.indexOf(c) < 0) uniqueClasses.push(c);\n  });\n  return uniqueClasses.filter((c) => !!c).join(' ');\n}\n",
       "type": "registry:file",
       "target": "src/capacitor/shared/cls.js"
     },

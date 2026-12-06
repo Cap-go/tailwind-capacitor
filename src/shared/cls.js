@@ -1,7 +1,7 @@
 export function cls(...args) {
   const classes = [];
   args.forEach((arg) => {
-    if (typeof arg === 'object' && arg.constructor === Object) {
+    if (arg && typeof arg === 'object' && arg.constructor === Object) {
       Object.keys(arg).forEach((key) => {
         if (arg[key]) classes.push(key);
       });
