@@ -8,6 +8,8 @@
 
 Tailwind CSS v4 + Capacitor UI components for **Vue**, **React**, and **Angular**, shipped as shadcn style registries so you own the source.
 
+**Foldable ready**: components respect every safe area (notch, camera cutouts, side rails), and on wide screens such as an unfolded foldable the `Sheet` is centred. Tested on iPhone Duo folded, unfolded and while folding. See [Safe areas and foldables](#safe-areas-and-foldables).
+
 Shared `capacitor-tailwind` and `capacitor-shared` live at `public/r/` and are reused by every framework.
 
 ## Prerequisites
