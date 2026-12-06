@@ -3,13 +3,14 @@
     <div :class="c.bg" />
     <div :class="c.inner">
       <slot />
+      <!-- Inside the row so left-safe and the width read the row's own insets. -->
+      <span
+        v-if="hasHighlight"
+        ref="highlightElRef"
+        :class="c.highlight"
+        :style="highlightStyle"
+      />
     </div>
-    <span
-      v-if="hasHighlight"
-      ref="highlightElRef"
-      :class="c.highlight"
-      :style="highlightStyle"
-    />
   </component>
 </template>
 <script>
@@ -65,6 +66,7 @@
       const highlightStyle = ref({
         transform: '',
         width: '',
+        visibility: '',
       });
       const theme = useTheme({}, context);
       const hasHighlight = computed(
@@ -89,21 +91,30 @@
       );
       const setHighlight = () => {
         if (hasHighlight.value && highlightElRef.value) {
-          const linksEl = highlightElRef.value.previousElementSibling;
-          const activeIndex = [...linksEl.children].indexOf(
+          const linksEl = highlightElRef.value.parentElement;
+          const links = [...linksEl.children].filter(
+            (el) => el !== highlightElRef.value
+          );
+          const activeIndex = links.indexOf(
             linksEl.querySelector('.c-tabbar-link-active')
           );
-          const width = `${(1 / linksEl.children.length) * 100}%`;
+          // The highlight lives in the links row, so left-safe and these vars
+          // are the row's own insets (the ones its pl-safe/pr-safe use).
+          const width = `calc((100% - var(--c-safe-area-left, 0px) - var(--c-safe-area-right, 0px)) / ${links.length})`;
           const transform = `translateX(${activeIndex * 100}%)`;
+          // No active link: hide it rather than leave it in the inset gutter.
+          const visibility = activeIndex < 0 ? 'hidden' : '';
 
           if (
             width !== highlightStyle.value.width ||
-            transform !== highlightStyle.value.transform
+            transform !== highlightStyle.value.transform ||
+            visibility !== highlightStyle.value.visibility
           ) {
             highlightStyle.value = {
               ...highlightStyle.value,
               width,
               transform,
+              visibility,
             };
           }
         }

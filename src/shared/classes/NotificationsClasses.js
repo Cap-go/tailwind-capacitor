@@ -10,15 +10,15 @@ export const NotificationsClasses = (props, colors, classes) => {
         'z-50 transform transition-transform-opacity ease-material-in box-border duration-400',
         !opened &&
           '-translate-y-full motion-reduce:translate-y-0 opacity-0 pointer-events-none',
-        'md:w-[568px] md:end-auto md:start-1/2 md:-ms-[256px]'
+        'md:w-[568px] md:end-auto md:start-1/2 md:-ms-[284px]'
       ),
       ios: cls(
-        'rounded-xl px-2.5 py-2.5 start-2 end-2 top-2-safe shadow-lg',
+        'rounded-xl px-2.5 py-2.5 start-2-safe end-2-safe top-2-safe shadow-lg',
         colors.bgIos,
         translucent && 'translucent'
       ),
       material: cls(
-        'rounded-2xl py-5 px-4 start-4 end-4 top-4-safe',
+        'rounded-2xl py-5 px-4 start-4-safe end-4-safe top-4-safe',
         colors.bgMaterial
       ),
     },

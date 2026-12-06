@@ -8,6 +8,8 @@
 
 Tailwind CSS v4 + Capacitor UI components for **Vue**, **React**, and **Angular**, shipped as shadcn style registries so you own the source.
 
+**Foldable ready**: `App` and the safe-area utilities handle the notch, camera cutouts and side rails, and on wide screens such as an unfolded foldable the `Sheet` is centred. `Sheet` adds no bottom inset, so pad its bottom content with a safe utility such as `pb-4-safe`. Tested on iPhone Duo and a Pixel 9 Pro Fold emulator, folded, unfolded and while folding. See [Safe areas and foldables](#safe-areas-and-foldables).
+
 Shared `capacitor-tailwind` and `capacitor-shared` live at `public/r/` and are reused by every framework.
 
 ## Prerequisites
@@ -142,6 +144,12 @@ npm run build:example-react
 ## Tailwind v4 (CSS first)
 
 No `tailwind.config.js`. Capacitor safe areas, platform variants (`ios`, `android`, `capacitor`, …), and utilities ship in `registry/capacitor/styles/`.
+
+### Safe areas and foldables
+
+Add `viewport-fit=cover` to your viewport meta tag so `env(safe-area-inset-*)` reports the notch, status bar and camera cutouts. Inset reporting still depends on the platform and WebView: some devices and emulators report `0` even with `viewport-fit=cover` (the Pixel 9 Pro Fold emulator did in our tests), so check the insets on your target devices. `App` (or any `.safe-areas` element) maps them to `--c-safe-area-{top,right,bottom,left}`. The React and Vue `App` add `safe-areas` by default; the Angular `App` does not, so add `class="safe-areas"` to it or to another ancestor. Each step of the default spacing scale (`0`, `px`, `0.5` up to `96`, listed in `scripts/generate-safe-area-css.mjs`) has physical and logical safe utilities: `pt-4-safe`, `pl-4-safe`, `ps-4-safe` / `pe-4-safe` (padding-inline), `ms-2-safe` / `me-2-safe`, `start-4-safe` / `end-4-safe`. Logical utilities follow `dir="rtl"`. Side insets matter on landscape phones, punch-hole Android cameras and foldable cover screens (for example the camera column on the iPhone Duo cover screen).
+
+On wide screens (`md`, 768px and up, such as an unfolded foldable) the `Sheet` is centred and capped at `max-w-2xl`; add `md:max-w-none!` to its `class` (Vue, Angular) or `className` (React) to keep it full width. From `md` up, the centred `Popup` also stays inside the top and bottom insets; below `md` it is not limited to the insets, so pad its content with the safe-area utilities.
 
 ## Credits
 

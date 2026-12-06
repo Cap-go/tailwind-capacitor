@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React, { useRef } from 'react';
 import { SheetClasses } from '../../shared/classes/SheetClasses.js';
+import { cls } from '../../shared/cls.js';
 import { useDarkClasses } from '../shared/use-dark-classes.js';
 import { useThemeClasses } from '../shared/use-theme-classes.js';
 import { SheetColors } from '../../shared/colors/SheetColors.js';
@@ -54,7 +55,7 @@ const Sheet = (props) => {
           if (ref && typeof ref === 'function') ref(el);
           else if (ref) ref.current = el;
         }}
-        className={c.base[state]}
+        className={cls(c.base[state], className)}
         {...attrs}
       >
         {children}
